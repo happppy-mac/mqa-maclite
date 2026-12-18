@@ -1,0 +1,88 @@
+# Pages CMS 配置（https://pagescms.org）
+# 在 app.pagescms.org 登录 GitHub 并选择这个仓库后，就能在网页里编辑软件信息、上传图标/截图/安装包。
+
+media:
+  - name: images
+    label: 图片（图标、截图）
+    input: uploads/images
+    output: /uploads/images
+    categories: [image]
+    rename: safe
+    maxsize: 5MB
+  - name: files
+    label: 安装包
+    input: uploads/files
+    output: /uploads/files
+    categories: [compressed]
+    rename: safe
+    maxsize: 25MB
+
+content:
+  - name: apps
+    label: 软件
+    type: file
+    path: content/apps.json
+    fields:
+      - name: apps
+        label: 软件列表
+        type: object
+        list: true
+        fields:
+          - name: slug
+            label: 网址标识
+            type: string
+            required: true
+            description: "只能用小写字母、数字和连字符，例如 `iym-autoclicker`。详情页地址是 `app.html?slug=这个值`，发布后尽量不要改。"
+          - name: name
+            label: 名称
+            type: string
+            required: true
+          - name: tagline
+            label: 一句话简介
+            type: string
+          - name: category
+            label: 分类
+            type: string
+            default: Automation
+          - name: version
+            label: 版本号
+            type: string
+          - name: size
+            label: 大小
+            type: string
+          - name: min_macos
+            label: 最低系统
+            type: string
+          - name: icon
+            label: 图标
+            type: image
+            options:
+              media: images
+              maxsize: 2MB
+          - name: screenshots
+            label: 截图
+            type: image
+            options:
+              media: images
+              multiple:
+                max: 10
+              unique: true
+          - name: file
+            label: 安装包（zip 等）
+            type: file
+            description: "Cloudflare Pages 单个文件上限 25MB，超过的话把安装包放到 Cloudflare R2 或 GitHub Releases，再把链接贴到官网地址里即可。"
+            options:
+              media: files
+              extensions: [zip, dmg, pkg]
+          - name: published
+            label: 发布到网站
+            type: boolean
+            default: false
+          - name: sort_order
+            label: 排序（数字越小越靠前）
+            type: number
+            default: 0
+          - name: description
+            label: 详细介绍
+            type: rich-text
+            description: "支持标题、列表、粗体、引用；右上角可以切到源码模式。"

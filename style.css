@@ -1,0 +1,800 @@
+/* ===== 1. 基础全局设置 ===== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    color: #1d1d1f;
+    scroll-behavior: smooth;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ===== 2. 顶部导航栏（毛玻璃版） ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px); /* 兼容 Safari */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.menu {
+    display: flex;
+    gap: 32px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #1d1d1f;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.menu a:hover {
+    color: #0071e3;
+}
+
+.menu a.active {
+    color: #0071e3;
+    font-weight: 600;
+}
+
+/* ===== 3. 第一屏：全屏欢迎区 ===== */
+.hero-fullscreen {
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.title {
+    font-size: 56px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: -1.5px;
+}
+
+.subtitle {
+    font-size: 22px;
+    color: #86868b;
+    margin: 0;
+}
+
+.scroll-hint {
+    margin-top: 60px;
+    font-size: 14px;
+    color: #86868b;
+    letter-spacing: 1px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* ===== 4. 第二屏：故事区 ===== */
+.about-section {
+    background-color: transparent;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.about-title {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 50px;
+    letter-spacing: -0.5px;
+}
+
+/* 画布容器 */
+.tree-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    height: 160px;
+    position: relative;
+}
+
+.tree-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.tree-line {
+    fill: none;
+    /* 让线的生长稍微滞后一点点，更有质感 */
+    transition: stroke-dashoffset 0.3s ease-out, stroke 0.5s;
+}
+
+/* ===== 5. 卡片区 ===== */
+.timeline-container {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1000px;
+    margin: 0 auto;
+    perspective: 1000px;
+}
+
+/* 隐形外衣：负责占位和接收鼠标事件 */
+.card-wrapper {
+    flex: 1;
+    margin: 0 10px;
+    display: flex;
+    perspective: 1000px;
+}
+
+/* 卡片本体 */
+.story-card {
+    flex: 1;
+    margin: 0 10px;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: left;
+    border: 1px solid transparent;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+    transition: transform 0.1s ease, box-shadow 0.5s ease;
+}
+
+.story-card:hover {
+    transform: translateY(-8px);
+    background-color: #ffffff;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    border-color: rgba(0, 113, 227, 0.1);
+}
+
+.story-card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: #1d1d1f;
+}
+
+.story-card p {
+    font-size: 15px;
+    color: #86868b;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* ===== 6. 底部按钮 ===== */
+.btn-container {
+    text-align: center;
+    margin-top: 60px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: #0071e3;
+    color: #ffffff;
+    padding: 16px 36px;
+    border-radius: 99px;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #0077ed;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 113, 227, 0.2);
+}
+
+/* ===== 7. 背景光晕与鼠标光晕 ===== */
+.bg-glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.6;
+    z-index: -10;
+    pointer-events: none;
+}
+
+.bg-glow-1 {
+    width: 500px;
+    height: 500px;
+    background: rgba(0, 113, 227, 0.25); /* 苹果蓝 */
+    top: -100px;
+    left: -100px;
+    animation: drift-1 15s infinite alternate ease-in-out;
+}
+
+.bg-glow-2 {
+    width: 600px;
+    height: 600px;
+    background: rgba(175, 82, 222, 0.2); /* 苹果紫 */
+    bottom: -200px;
+    right: -100px;
+    animation: drift-2 18s infinite alternate ease-in-out;
+}
+
+@keyframes drift-1 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(150px, 150px) scale(1.1); }
+}
+
+@keyframes drift-2 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-150px, -100px) scale(1.2); }
+}
+
+/* 鼠标跟随光晕 */
+.mouse-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 113, 227, 0.05) 0%, rgba(0, 113, 227, 0) 70%);
+    pointer-events: none;
+    z-index: -4;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s ease;
+    opacity: 0;
+}
+
+/* ===== 8. 左右滑入的三角形 ===== */
+/* 右侧三角形 */
+.bg-triangle-right {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    width: 40vw;
+    height: 40vw;
+    max-width: 600px;
+    max-height: 600px;
+    background: linear-gradient(135deg, rgba(0, 113, 227, 0.12), rgba(0, 113, 227, 0.02));
+    z-index: -5;
+    pointer-events: none;
+    transform: translate(100%, 100%);
+    transition: transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bg-triangle-right.active {
+    transform: translate(0, 0);
+}
+
+/* 左侧三角形 */
+.bg-triangle-left {
+    position: fixed;
+    top: 0;
+    left: 0;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    width: 35vw;
+    height: 35vw;
+    max-width: 500px;
+    max-height: 500px;
+    background: linear-gradient(135deg, rgba(175, 82, 222, 0.1), rgba(175, 82, 222, 0.01));
+    z-index: -5;
+    pointer-events: none;
+    transform: translate(-100%, -100%);
+    transition: transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bg-triangle-left.active {
+    transform: translate(0, 0);
+}
+
+/* ===== 9. Software 页面专属样式 ===== */
+.app-store-container {
+    max-width: 1000px;
+    margin: 100px auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.store-header {
+    margin-bottom: 40px;
+    text-align: left;
+}
+
+.store-title {
+    font-size: 56px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin: 0 0 10px 0;
+    color: #1d1d1f;
+}
+
+.store-subtitle {
+    font-size: 20px;
+    color: #86868b;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* 精选横幅 (Banner) */
+.featured-banner {
+    background: linear-gradient(120deg, #0a2540, #0071e3);
+    border-radius: 24px;
+    padding: 50px 40px;
+    color: white;
+    margin-bottom: 60px;
+    box-shadow: 0 20px 40px rgba(0, 113, 227, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-tag {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    opacity: 0.8;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.featured-banner h2 {
+    font-size: 36px;
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    letter-spacing: -1px;
+}
+
+.featured-banner p {
+    font-size: 18px;
+    opacity: 0.9;
+    margin: 0;
+    max-width: 500px;
+}
+
+/* 网格分栏标题 */
+.section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    max-width: 760px;
+    margin: 40px auto 20px auto;
+    padding: 0 10px;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: #1d1d1f;
+}
+
+.app-count {
+    font-size: 14px;
+    color: #86868b;
+}
+
+/* 软件列表：单列排布，居中 */
+.app-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+/* 卡片本体 */
+.app-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    height: 104px;
+    padding: 0 30px;
+    border-radius: 20px;
+    box-shadow: none;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* 左侧链接区：图标 + 文字 */
+.app-card-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    flex-grow: 1;
+}
+
+/* 图标固定大小 */
+.app-icon-wrapper {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.app-icon-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 占位卡片图标 */
+.placeholder-icon {
+    background: #f5f5f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: #d1d1d6;
+}
+
+/* 文字固定左对齐 */
+.app-info {
+    margin-left: 20px;
+    text-align: left;
+}
+
+.app-info h3 {
+    margin: 0 0 4px 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1d1d1f;
+}
+
+.app-info p {
+    margin: 0;
+    font-size: 14px;
+    color: #86868b;
+}
+
+/* GET 按钮固定右侧 */
+.app-btn {
+    background: #f5f5f7;
+    color: #0071e3;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 8px 24px;
+    border-radius: 99px;
+    text-decoration: none;
+    flex-shrink: 0;
+    margin-left: 20px;
+}
+
+.placeholder-card {
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+.placeholder-card:hover {
+    opacity: 1;
+}
+
+/* 底部开发者寄语 */
+.developer-note {
+    margin-top: 80px;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+}
+
+.developer-note h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.developer-note p {
+    color: #86868b;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ===== 10. 软件详情页专属样式 ===== */
+.article-container {
+    max-width: 760px;
+    margin: 100px auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* 详情页头部排版 */
+.app-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.app-header-text {
+    flex-grow: 1;
+    margin-left: 24px;
+}
+
+.app-header-text h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin: 0 0 8px 0;
+}
+
+.app-subtitle {
+    color: #86868b;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* 详情页大号 GET 按钮 */
+.get-btn-large {
+    background: #0071e3;
+    color: white;
+    padding: 10px 28px;
+    font-size: 16px;
+}
+
+.get-btn-large:hover {
+    background: #0077ed;
+}
+
+/* 正文排版 */
+.article-content {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #424245;
+}
+
+.article-content p {
+    margin-bottom: 24px;
+}
+
+.article-content .lead {
+    font-size: 22px;
+    font-weight: 500;
+    color: #1d1d1f;
+    margin-bottom: 30px;
+}
+
+.article-content h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1d1d1f;
+    margin: 40px 0 20px 0;
+}
+
+.article-content ul {
+    margin-bottom: 24px;
+    padding-left: 20px;
+}
+
+.article-content li {
+    margin-bottom: 12px;
+}
+
+/* ===== 11. Contact 页面专属样式 ===== */
+.contact-container {
+    max-width: 700px;
+    margin: 120px auto;
+    padding: 0 20px;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+.contact-title {
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: #1d1d1f;
+    margin-bottom: 16px;
+}
+
+.contact-subtitle {
+    font-size: 20px;
+    color: #86868b;
+    margin-bottom: 60px;
+    font-weight: 500;
+}
+
+/* 联系方式列表 */
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* 仿 App Store 的横版交互卡片 */
+.contact-card {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    padding: 24px 30px;
+    border-radius: 24px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+    border-color: rgba(0, 113, 227, 0.2);
+}
+
+/* 左侧图标 */
+.contact-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: #f5f5f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+/* 右侧文字 */
+.contact-info {
+    margin-left: 20px;
+    text-align: left;
+}
+
+.contact-info h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+    color: #1d1d1f;
+}
+
+.contact-info p {
+    font-size: 15px;
+    color: #86868b;
+    margin: 0;
+}
+
+/* ===== 12. 数据驱动详情页 / 通用组件 ===== */
+.app-icon-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f7;
+    font-size: 28px;
+    font-weight: 700;
+    color: #d1d1d6;
+}
+
+.app-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 36px 0;
+}
+
+.app-spec {
+    flex: 1 1 120px;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 16px;
+    padding: 14px 18px;
+    text-align: left;
+}
+
+.app-spec-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #86868b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 4px 0;
+}
+
+.app-spec-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin: 0;
+}
+
+.screenshot-gallery {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 4px 4px 16px 4px;
+    margin: 0 0 32px 0;
+    scroll-snap-type: x mandatory;
+}
+
+.screenshot-gallery img {
+    height: 280px;
+    border-radius: 18px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    background: #ffffff;
+    scroll-snap-align: start;
+    flex-shrink: 0;
+}
+
+.article-content h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1d1d1f;
+    margin: 32px 0 14px 0;
+}
+
+.article-content blockquote {
+    margin: 0 0 24px 0;
+    padding: 12px 20px;
+    border-left: 3px solid #0071e3;
+    background: #f5f5f7;
+    border-radius: 0 12px 12px 0;
+    color: #424245;
+}
+
+.article-content code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9em;
+    background: #f5f5f7;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.article-content a {
+    color: #0071e3;
+    text-decoration: none;
+}
+
+.article-content a:hover {
+    text-decoration: underline;
+}
+
+.app-notice {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.app-notice h1 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 0 0 12px 0;
+    color: #1d1d1f;
+}
+
+.app-notice p {
+    font-size: 17px;
+    color: #86868b;
+    margin: 0 0 32px 0;
+}
+
+/* ===== 13. 响应式适配 ===== */
+@media (max-width: 768px) {
+    .tree-container { display: none; }
+    .timeline-container { flex-direction: column; }
+    .story-card { margin: 10px 0; width: 100%; max-width: 400px; margin-left: auto; margin-right: auto; }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "b1eb9416-2322-47ff-8d35-3afe2b71de29",
+    "title": "uzellian server， 推荐你去游玩！",
+    "date": "2026-12-05",
+    "tag": "广告",
+    "cover": "https://iys-autoclicker-updates.pages.dev/images/%E6%88%AA%E5%B1%8F2026-12-05%2016.19.03.png?v=mxa59oia",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "这里有美丽的草地，新颖的玩法和善良的人们，欢迎各位前来游玩"
+      }
+    ],
+    "title_en": "Uzellian server, I recommend you to play!",
+    "blocks_en": [
+      {
+        "type": "paragraph",
+        "text": "There are beautiful grasslands, novel ways to play and kind people. Welcome to visit."
+      }
+    ]
+  }
+]

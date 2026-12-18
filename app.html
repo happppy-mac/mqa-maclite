@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App · MQA MacLite</title>
+
+    <!-- 网页图标 -->
+    <link rel="icon" type="image/png" href="IYM-AutoClicker.png">
+
+    <!-- 引入 Inter 字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- 引入 CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 动态背景 -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-triangle-left"></div>
+    <div class="bg-triangle-right"></div>
+    <div class="mouse-glow"></div>
+
+    <!-- 顶部导航栏 -->
+    <header class="navbar">
+        <div class="logo">MQA-MacLite</div>
+        <nav class="menu">
+            <a href="index.html">Home</a>
+            <a href="software.html" class="active">Software</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- 详情内容由 content/apps.json 自动渲染 -->
+    <main class="article-container" id="app-root">
+        <p style="text-align:center; color:#86868b;">Loading…</p>
+    </main>
+
+    <!-- 引入 JS -->
+    <script src="script.js"></script>
+    <script src="site-content.js"></script>
+    <script>
+        (function () {
+            const root = document.getElementById('app-root');
+            const esc = MQA.escapeHtml;
+
+            function showNotice(title, text) {
+                root.innerHTML =
+                    '<div class="app-notice">' +
+                        '<h1>' + esc(title) + '</h1>' +
+                        '<p>' + esc(text) + '</p>' +
+                        '<a href="software.html" class="btn-primary">Back to Apps</a>' +
+                    '</div>';
+            }
+
+            const slug = new URLSearchParams(window.location.search).get('slug');
+            if (!slug) {
+                showNotice('App not found', 'No app was specified.');
+                return;
+            }
+
+            MQA.loadApps().then(function (apps) {
+                const app = apps.find(function (item) { return item.slug === slug; });
+                if (!app) {
+                    showNotice('App not found', 'This app may have been removed or is not published yet.');
+                    return;
+                }
+                renderApp(app);
+            }).catch(function (err) {
+                console.error(err);
+                showNotice('Could not load this app', 'Please try again later.');
+            });
+
+            function renderApp(app) {
+                document.title = app.name + ' · MQA MacLite';
+
+                const icon = app.icon
+                    ? '<img src="' + esc(app.icon) + '" alt="' + esc(app.name) + ' Icon">'
+                    : '<span class="app-icon-placeholder">' + esc((app.name || '?').charAt(0).toUpperCase()) + '</span>';
+
+                const getBtn = app.file
+                    ? '<a href="' + esc(app.file) + '" class="app-btn get-btn-large" download>GET</a>'
+                    : '';
+
+                const specs = [
+                    ['Version', app.version],
+                    ['Size', app.size],
+                    ['Requires', app.min_macos],
+                    ['Category', app.category]
+                ].filter(function (pair) { return pair[1]; });
+
+                const specsHtml = specs.length
+                    ? '<div class="app-specs">' + specs.map(function (pair) {
+                        return '<div class="app-spec">' +
+                            '<p class="app-spec-label">' + esc(pair[0]) + '</p>' +
+                            '<p class="app-spec-value">' + esc(pair[1]) + '</p>' +
+                        '</div>';
+                    }).join('') + '</div>'
+                    : '';
+
+                const shots = Array.isArray(app.screenshots) ? app.screenshots.filter(Boolean) : [];
+                const galleryHtml = shots.length
+                    ? '<div class="screenshot-gallery">' + shots.map(function (url) {
+                        return '<img src="' + esc(url) + '" alt="' + esc(app.name) + ' screenshot" loading="lazy">';
+                    }).join('') + '</div>'
+                    : '';
+
+                const descHtml = MQA.renderMarkdown(app.description, { leadFirstParagraph: true });
+
+                root.innerHTML =
+                    '<div class="app-header">' +
+                        '<div class="app-icon-wrapper">' + icon + '</div>' +
+                        '<div class="app-header-text">' +
+                            '<h1>' + esc(app.name) + '</h1>' +
+                            (app.tagline ? '<p class="app-subtitle">' + esc(app.tagline) + '</p>' : '') +
+                        '</div>' +
+                        getBtn +
+                    '</div>' +
+                    specsHtml +
+                    galleryHtml +
+                    (descHtml ? '<div class="article-content">' + descHtml + '</div>' : '');
+            }
+        })();
+    </script>
+</body>
+</html>
