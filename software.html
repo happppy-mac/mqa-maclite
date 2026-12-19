@@ -132,7 +132,7 @@
 
                 grid.innerHTML = apps.map(function (app) {
                     const icon = app.icon
-                        ? '<img src="' + esc(app.icon) + '" alt="' + esc(app.name) + ' Icon">'
+                        ? '<img src="' + esc(MQA.resolveUrl(app.icon)) + '" alt="' + esc(app.name) + ' Icon">'
                         : '<span class="app-icon-placeholder">' + esc((app.name || '?').charAt(0).toUpperCase()) + '</span>';
                     const sub = [app.category, app.tagline].filter(Boolean).join(' · ');
                     return '<div class="app-card">' +
@@ -140,7 +140,7 @@
                             '<div class="app-icon-wrapper">' + icon + '</div>' +
                             '<div class="app-info"><h3>' + esc(app.name) + '</h3><p>' + esc(sub) + '</p></div>' +
                         '</a>' +
-                        (app.file ? '<a href="' + esc(app.file) + '" class="app-btn" download>GET</a>' : '') +
+                        (app.file ? '<a href="' + esc(MQA.resolveUrl(app.file)) + '" class="app-btn" download>GET</a>' : '') +
                     '</div>';
                 }).join('') +
                 '<div class="app-card placeholder-card">' +

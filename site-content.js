@@ -81,6 +81,17 @@
         return out.join('');
     }
 
+    // 把 /uploads/xxx 这类站内绝对路径转成相对路径，
+    // 这样部署在 GitHub Pages 的子路径（/仓库名/）下也能正确加载资源
+    function resolveUrl(url) {
+        if (!url) return '';
+        const s = String(url);
+        if (s.indexOf('/') === 0 && s.indexOf('//') !== 0) {
+            return s.slice(1);
+        }
+        return s;
+    }
+
     // 读取 content/apps.json，只返回已发布的软件，并按 sort_order 排序
     function loadApps() {
         return fetch('content/apps.json', { cache: 'no-cache' })
@@ -102,6 +113,7 @@
         escapeHtml: escapeHtml,
         formatInline: formatInline,
         renderMarkdown: renderMarkdown,
+        resolveUrl: resolveUrl,
         loadApps: loadApps
     };
 })();
